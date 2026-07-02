@@ -1,0 +1,233 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.selectorCode {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgb(var(--accent-rgb));
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.8rem;
+}
+
+.applyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: rgb(var(--accent-rgb));
+  color: #07080d;
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.applyBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.45);
+}
+
+.applyBtn.applied {
+  background: transparent;
+  color: rgb(var(--accent-rgb));
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  box-shadow: none;
+}
+
+/* The "lab canvas" the HTML structure renders into */
+.stage {
+  position: relative;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.1rem 1rem;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0) 0 0 / 18px 18px,
+    rgba(0, 0, 0, 0.18);
+  overflow-x: auto;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.noteActive {
+  color: rgb(var(--accent-rgb));
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+/* ---------- Generic element "card" ---------- */
+.node {
+  position: relative;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem 0.85rem 0.85rem;
+  margin: 0.55rem;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease,
+    outline 0.25s ease, color 0.25s ease;
+}
+
+.label {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #0c1120;
+  border: 1px solid var(--border-strong);
+  color: #93c5fd;
+  white-space: nowrap;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.voidWrapper {
+  display: inline-block;
+  margin: 0.55rem;
+}
+.voidWrapper .node {
+  margin: 0;
+}
+
+/* ---------- Per-tag color accents (purely visual variety) ---------- */
+.tag-div,
+.tag-main {
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+.tag-section {
+  border-color: rgba(96, 165, 250, 0.35);
+  background: rgba(96, 165, 250, 0.04);
+}
+
+.tag-header,
+.tag-footer,
+.tag-nav {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tag-p {
+  border-color: rgba(45, 212, 191, 0.35);
+  background: rgba(45, 212, 191, 0.05);
+}
+
+.tag-h1,
+.tag-h2,
+.tag-h3,
+.tag-h4 {
+  border-color: rgba(129, 140, 248, 0.45);
+  background: rgba(129, 140, 248, 0.07);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tag-ul {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.tag-li {
+  border-color: rgba(250, 204, 21, 0.35);
+  background: rgba(250, 204, 21, 0.05);
+}
+
+.tag-span {
+  display: inline-flex;
+  align-items: center;
+  border-color: rgba(168, 85, 247, 0.4);
+  background: rgba(168, 85, 247, 0.07);
+  margin: 0.35rem 0.35rem 0.35rem 0;
+}
+
+.tag-em {
+  display: inline-flex;
+  align-items: center;
+  border-color: rgba(252, 211, 77, 0.4);
+  background: rgba(252, 211, 77, 0.07);
+  font-style: italic;
+  padding: 0.6rem 0.6rem 0.4rem;
+}
+
+.tag-a {
+  display: inline-flex;
+  align-items: center;
+  border-color: rgba(244, 114, 182, 0.45);
+  background: rgba(244, 114, 182, 0.08);
+  color: #f9a8d4;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tag-button {
+  display: inline-flex;
+  align-items: center;
+  border-color: rgba(34, 211, 238, 0.4);
+  background: rgba(34, 211, 238, 0.09);
+  color: #67e8f9;
+  font-weight: 700;
+  font-family: var(--font-sans);
+}
+
+.tag-input {
+  border-color: rgba(163, 230, 53, 0.4);
+  background: rgba(163, 230, 53, 0.06);
+  color: var(--text);
+  width: 240px;
+  font-family: var(--font-sans);
+}
+
+.tag-label {
+  display: inline-flex;
+  align-items: center;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.tag-blockquote {
+  border-color: rgba(251, 113, 133, 0.4);
+  background: rgba(251, 113, 133, 0.05);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: 1.6rem 0.7rem 0.7rem;
+  }
+  .node {
+    margin: 0.4rem;
+    padding: 1.3rem 0.6rem 0.6rem;
+  }
+}

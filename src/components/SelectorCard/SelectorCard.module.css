@@ -1,0 +1,133 @@
+.card {
+  padding: 1.75rem;
+  scroll-margin-top: 100px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.symbol {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  color: rgb(var(--accent-rgb));
+  white-space: nowrap;
+}
+
+.name {
+  font-size: 1.3rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.blockTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--accent-rgb));
+}
+
+.block p {
+  font-size: 0.92rem;
+}
+
+.demoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-self: start;
+  position: sticky;
+  top: 90px;
+}
+
+.interviewToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+}
+
+.chevron {
+  color: var(--text-faint);
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.interviewQ {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--text);
+}
+
+.interviewAWrap {
+  overflow: hidden;
+}
+
+.interviewA {
+  font-size: 0.9rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+  margin-top: 0.5rem;
+}
+
+.keyPoints {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.keyPoints li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: rgb(var(--accent-rgb));
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demoCol {
+    position: static;
+  }
+}
